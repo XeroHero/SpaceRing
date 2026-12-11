@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SpaceRing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SpaceRing</h1>
+    <nav id="crumbs"></nav>
+    <button id="new-scan" hidden>New scan</button>
+  </header>
+
+  <main>
+    <section id="start" hidden>
+      <h2>What should I scan?</h2>
+      <div id="places"></div>
+      <form id="custom">
+        <input id="custom-path" placeholder="Or type a folder, e.g. D:\Games" spellcheck="false">
+        <button>Scan</button>
+      </form>
+      <p id="start-error" class="error"></p>
+    </section>
+
+    <section id="progress" hidden>
+      <div class="spinner"></div>
+      <p id="progress-path"></p>
+      <p id="progress-count"></p>
+      <button id="cancel">Cancel</button>
+    </section>
+
+    <section id="explorer" hidden>
+      <div id="chart-wrap">
+        <svg id="chart" viewBox="-300 -300 600 600"></svg>
+        <div id="center">
+          <strong id="center-name"></strong>
+          <span id="center-size"></span>
+          <small id="center-hint"></small>
+        </div>
+      </div>
+      <aside>
+        <p id="unreadable" class="note" hidden></p>
+        <ul id="list"></ul>
+        <div id="collector" hidden>
+          <h3>Collected <span id="collected-size"></span></h3>
+          <ul id="collected"></ul>
+          <p id="trash-error" class="error"></p>
+          <button id="trash" class="danger">Move to Recycle Bin</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
